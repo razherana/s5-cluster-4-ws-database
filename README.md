@@ -12,25 +12,25 @@ This project consists of two main components:
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
-│                    Web Service Layer                         │
+│                    Web Service Layer                        │
 ├─────────────────────────────────────────────────────────────┤
-│  HAProxy (Port 8000)                                         │
+│  HAProxy (Port 8000)                                        │
 │    ├─> PHP Server 1 (Port 8001)                             │
 │    ├─> PHP Server 2 (Port 8002)                             │
 │    └─> PHP Server 3 (Port 8003)                             │
-│         │                                                     │
+│         │                                                   │
 │         └─> Session Storage via HAProxy (Port 3309)         │
 └─────────────────────────────────────────────────────────────┘
                           │
 ┌─────────────────────────────────────────────────────────────┐
-│                    Database Layer                            │
+│                    Database Layer                           │
 ├─────────────────────────────────────────────────────────────┤
-│  HAProxy (Port 3309)                                         │
-│    ├─> MySQL DB1 (Port 3307) ←──┐                          │
-│    │                              │                          │
-│    └─> MySQL DB2 (Port 3308) ────┘                          │
-│         (Master-Master Replication)                          │
-│                                                               │
+│  HAProxy (Port 3309)                                        │
+│    ├─> MySQL DB1 (Port 3307) ←──┐                           │
+│    │                            │                           │
+│    └─> MySQL DB2 (Port 3308) ───┘                           │
+│         (Master-Master Replication)                         │
+│                                                             │
 │  Database Test Web UI (Port 9090)                           │
 └─────────────────────────────────────────────────────────────┘
 ```
