@@ -1,0 +1,48 @@
+services:
+  db1:
+    image: mysql:8.0
+    container_name: db1
+    command: --server-id=1 # Set unique server ID
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: sessions
+    volumes:
+      - ./db_data/db1-data:/var/lib/mysql
+      - ./db_config/mysql-config.conf:/etc/mysql/conf.d/mysql-custom.cnf:ro
+    networks:
+      - db-network
+    ports:
+      - "127.0.0.1:3307:3306"
+    user: "1000:1000"
+
+  db2:
+    image: mysql:8.0
+    container_name: db2
+    command: --server-id=2 # Set unique server ID
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: sessions
+    volumes:
+      - ./db_data/db2-data:/var/lib/mysql
+      - ./db_config/mysql-config.conf:/etc/mysql/conf.d/mysql-custom.cnf:ro
+    networks:
+      - db-network
+    ports:
+      - "127.0.0.1:3308:3306"
+    user: "1000:1000"
+
+  webservice_php:
+    build:
+      context: ./webservice
+    ports:
+      - "127.0.0.1:9090:80"
+    volumes:
+      - ./webservice:/var/www/html
+    depends_on:
+      - db1
+      - db2
+    networks:
+      - db-network
+
+networks:
+  db-network:

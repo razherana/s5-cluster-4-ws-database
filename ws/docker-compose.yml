@@ -1,0 +1,33 @@
+services:
+  php1:
+    build:
+      context: ./
+    ports:
+      - "127.0.0.1:8001:80"
+    volumes:
+      - ./serv1:/var/www/html
+      - ./code.php:/var/www/html/code.php:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  php2:
+    build:
+      context: ./
+    ports:
+      - "127.0.0.1:8002:80"
+    volumes:
+      - ./serv2:/var/www/html
+      - ./code.php:/var/www/html/code.php:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  php3:
+    build:
+      context: ./
+    ports:
+      - "127.0.0.1:8003:80"
+    volumes:
+      - ./serv3:/var/www/html
+      - ./code.php:/var/www/html/code.php:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
